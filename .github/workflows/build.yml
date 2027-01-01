@@ -16,6 +16,7 @@ jobs:
           unzip -q ./*.zip -d src
           cd "$(dirname "$(find src -name 'settings.gradle*' | head -1)")"
           rm -f local.properties
+          sed -i 's/android:description="[^"]*"//' app/src/main/res/xml/day_clock_widget_info.xml
           gradle assembleDebug
       - uses: actions/upload-artifact@v6
         with:
